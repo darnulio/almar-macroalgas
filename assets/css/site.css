@@ -44,6 +44,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font-family: var(--f-texto); font-size: 1.15rem; line-height: 1.6; }
 img, svg { max-width: 100%; }
