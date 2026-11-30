@@ -411,3 +411,15 @@ i, em { font-style: italic; }
 .chequeo li { padding-left: 1.6rem; position: relative; color: var(--tinta-2); }
 .chequeo li::before { content: ""; position: absolute; left: 0; top: .45em; width: .8rem; height: .8rem; border: 2px solid var(--oliva); border-radius: 3px; }
 .chequeo b { color: var(--tinta); font-weight: 600; margin-right: .35rem; }
+
+/* Plano del piso */
+.planta-bloque { margin-top: 3.5rem; display: grid; gap: .9rem; }
+.planta-intro { max-width: 62ch; color: var(--tinta-2); }
+.planta-caja { overflow-x: auto; border: 1px solid var(--linea); border-radius: var(--radio); background: #F1F2E8; -webkit-overflow-scrolling: touch; }
+.planta-caja img { display: block; width: 100%; min-width: 760px; height: auto; }
+.planta-leyenda { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .35rem 1.5rem; font-size: .92rem; }
+.planta-leyenda li { display: grid; grid-template-columns: 1.7rem 1fr auto; gap: .5rem; align-items: baseline; border-bottom: 1px dashed var(--linea); padding: .3rem 0; }
+.planta-leyenda b { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--tinta); color: #fff; font-size: .72rem; }
+.planta-leyenda .mar b { background: var(--carmin); }
+.planta-leyenda .mar { color: var(--carmin); font-weight: 600; }
+.planta-leyenda span { font-family: var(--f-dato); font-size: .74rem; color: var(--tinta-2); }
