@@ -392,3 +392,22 @@ i, em { font-style: italic; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .burbujas { display: none; }
 }
+
+/* Laboratorio: módulos de la adecuación */
+.modulos { list-style: none; padding: 0; margin: 0 0 .8rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: mod; }
+.modulo { counter-increment: mod; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.3rem 1.3rem 1.4rem; display: grid; gap: .5rem; align-content: start; background: var(--papel); }
+.modulo h3 { font-size: 1.45rem; }
+.modulo h3::before { content: counter(mod, decimal-leading-zero) " "; font-family: var(--f-dato); font-size: .8rem; font-weight: 400; color: var(--tinta-2); vertical-align: middle; }
+.modulo p { color: var(--tinta-2); font-size: 1rem; }
+.modulo.activo { border: 2px solid var(--oliva); background: linear-gradient(180deg, rgba(194, 207, 90, .16), var(--papel) 70%); }
+.fase-tag { justify-self: start; font-family: var(--f-dato); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 99px; border: 1px solid var(--linea); color: var(--tinta-2); }
+.modulo.activo .fase-tag { background: var(--oliva); border-color: var(--oliva); color: #fff; }
+@media (max-width: 760px) { .modulos { grid-template-columns: 1fr; } }
+.foto.plano { margin-top: 2.2rem; }
+.foto.plano img { aspect-ratio: auto; object-fit: contain; background: #fff; }
+.dos-arriba { align-items: start; margin-top: 3rem; }
+.sub { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.chequeo { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+.chequeo li { padding-left: 1.6rem; position: relative; color: var(--tinta-2); }
+.chequeo li::before { content: ""; position: absolute; left: 0; top: .45em; width: .8rem; height: .8rem; border: 2px solid var(--oliva); border-radius: 3px; }
+.chequeo b { color: var(--tinta); font-weight: 600; margin-right: .35rem; }
