@@ -61,12 +61,23 @@
 
   if (!window.ScrollTrigger) return;
 
-  // Entradas suaves. El contenido ya es visible sin JS; aquí solo se anima su llegada.
-  gsap.utils.toArray('.revela').forEach(el => {
-    gsap.from(el, { y: 36, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-  });
+  // Entradas en orden de lectura: se agrupan los elementos que entran juntos y se escalonan.
+  // El contenido es visible sin JS; GSAP solo anima la llegada (≈0,6 s, ease-out).
+  const entrar = els => gsap.from(els, { y: 28, opacity: 0, duration: 0.6, ease: 'power2.out', stagger: 0.08, overwrite: true });
+  ScrollTrigger.batch('.revela', { start: 'top 85%', once: true, onEnter: entrar });
   gsap.utils.toArray('[data-escalonar]').forEach(grupo => {
-    gsap.from(grupo.children, { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: grupo, start: 'top 85%', once: true } });
+    ScrollTrigger.create({ trigger: grupo, start: 'top 85%', once: true, onEnter: () => entrar(grupo.children) });
+  });
+
+  // Barra de lectura bajo la cabecera, ligada 1:1 al scroll
+  const barra = document.createElement('div');
+  barra.className = 'barra-lectura';
+  document.body.appendChild(barra);
+  gsap.to(barra, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+
+  // Línea del proceso de cultivo que se dibuja al bajar
+  document.querySelectorAll('.proceso-linea span').forEach(l => {
+    gsap.fromTo(l, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: l.closest('section'), start: 'top 70%', end: 'bottom 70%', scrub: 0.5 } });
   });
 
   // Cifras que cuentan hasta su valor
