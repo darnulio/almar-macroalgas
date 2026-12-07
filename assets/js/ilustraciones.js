@@ -6,7 +6,7 @@ window.Algas = (function () {
     hypnea: ['#B5523A', '#9A3E2C', '#C9704F'],
     gracilaria: ['#8E2E1F', '#A8403A', '#C4452F'],
     sargazo: ['#B08A2E', '#C9973A', '#8C6B22'],
-    ulva: ['#7E9A2C', '#A3B845', '#C2CF5A'],
+    ulva: ['#6E9A22', '#9DC23C', '#C6DA52'],
     catenella: ['#7A2238', '#9E3350', '#B4485E']
   };
   function azar(semilla) { let s = semilla >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -39,15 +39,33 @@ window.Algas = (function () {
       ramas(r, x2, y2, ang + abre, largo * (0.68 + r() * 0.18), Math.max(1, ancho * 0.72), prof - 1, tipo, color, out);
     }
   }
-  function lamina(r, x, y, alto, color, out) {
-    // Ulva: lámina ondulada
-    const a = alto, w = a * (0.32 + r() * 0.15), inc = (r() - 0.5) * 0.5 * a;
-    out.push(`<path d="M${f(x)} ${f(y)} C${f(x - w)} ${f(y - a * .3)} ${f(x - w * .6 + inc)} ${f(y - a * .8)} ${f(x + inc)} ${f(y - a)} C${f(x + w * .7 + inc)} ${f(y - a * .75)} ${f(x + w)} ${f(y - a * .35)} ${f(x)} ${f(y)}Z" fill="${color}" opacity=".92"/>`);
-    out.push(`<path d="M${f(x)} ${f(y)} Q${f(x + inc * .4)} ${f(y - a * .5)} ${f(x + inc)} ${f(y - a * .95)}" stroke="#5E6B22" stroke-width="1" fill="none" opacity=".5"/>`);
+  // Ulva: frondas anchas con borde rizado que se tuercen, no hojas lisas
+  function suave(pts) {
+    let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+    for (let i = 1; i < pts.length - 1; i++) d += ` Q${f(pts[i][0])} ${f(pts[i][1])} ${f((pts[i][0] + pts[i + 1][0]) / 2)} ${f((pts[i][1] + pts[i + 1][1]) / 2)}`;
+    const u = pts[pts.length - 1]; return d + ` L${f(u[0])} ${f(u[1])}`;
+  }
+  function lamina(r, x, y, alto, color, out, inclina) {
+    const a = alto, n = 46, wmax = a * (0.24 + r() * 0.1), fase = r() * 6.28, giro = r() * 6.28;
+    const frec = 6 + r() * 4, curva = (r() - 0.5) * 0.5, L = [], R = [], M = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      const cx = x + inclina * a * t * t + curva * a * Math.sin(t * Math.PI) * 0.35, cy = y - a * t * (1 - Math.abs(inclina) * 0.25 * t);
+      const perfil = Math.pow(Math.sin(Math.PI * Math.min(0.98, 0.1 + t * 0.9)), 0.7) * (t < 0.1 ? 0.25 + t * 7.5 : 1);
+      const w = wmax * perfil, tw = 0.45 + 0.55 * Math.abs(Math.cos(t * Math.PI * 1.4 + giro));
+      const rizoL = w * (0.2 * Math.sin(t * frec * 6.28 + fase) + 0.1 * Math.sin(t * frec * 13.1 + fase * 2));
+      const rizoR = w * (0.2 * Math.sin(t * frec * 6.28 + fase + 2.1) + 0.1 * Math.sin(t * frec * 11.7 + fase));
+      L.push([cx - w * tw + rizoL, cy]); R.push([cx + w * tw + rizoR, cy]); M.push([cx + w * tw * 0.15, cy, w * tw]);
+    }
+    const contorno = suave(L.concat(R.reverse())) + 'Z';
+    out.push(`<path d="${contorno}" fill="${color}" stroke="#4E7418" stroke-width=".9" stroke-opacity=".55" stroke-linejoin="round"/>`);
+    // pliegue claro donde la fronda se tuerce
+    const P = M.filter((_, i) => i > 4 && i < n - 3).map((p, i) => [p[0] + p[2] * 0.12 * Math.sin(i * 0.35 + giro), p[1]]);
+    out.push(`<path d="${suave(P)}" stroke="#E4EE9A" stroke-width="${f(Math.max(1, wmax * 0.22))}" stroke-linecap="round" fill="none" opacity=".35"/>`);
   }
   function ejemplar(r, tipo, x, y, escala) {
     const out = [], c = COL[tipo][Math.floor(r() * 3)];
-    if (tipo === 'ulva') { for (let i = 0; i < 3; i++) lamina(r, x + (i - 1) * 7 * escala, y, (60 + r() * 50) * escala, COL.ulva[(i + 1) % 3], out); }
+    if (tipo === 'ulva') { const k = 3 + Math.floor(r() * 2); for (let i = 0; i < k; i++) lamina(r, x + (i - (k - 1) / 2) * 3 * escala, y, (55 + r() * 50) * escala, COL.ulva[i % 3], out, (i - (k - 1) / 2) * 0.32 + (r() - 0.5) * 0.15); out.push(`<ellipse cx="${f(x)}" cy="${f(y + 1)}" rx="${f(4 * escala)}" ry="${f(1.8 * escala)}" fill="#5A4A3A"/>`); }
     else {
       const tallos = tipo === 'sargazo' ? 1 : 2 + Math.floor(r() * 2);
       for (let i = 0; i < tallos; i++) {

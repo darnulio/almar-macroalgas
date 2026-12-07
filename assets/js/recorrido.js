@@ -10,7 +10,7 @@
 
   const TODAS = ['puntos-colecta', 'dep-hl', 'dep-hl-borde', 'ruta', 'ruta-halo', 'arrecife', 'area', 'area-relleno', 'poligonos', 'poligonos-3d', 'lineas', 'anclajes'];
   const ESCENAS = {
-    pais:    { t: 'Colombia, dos costas', cam: { center: [-75.6, 7.4], zoom: 4.7, pitch: 0, bearing: 0 }, zm: 3.9, capas: ['puntos-colecta'], mk: ['colecta', 'ref', 'lab', 'isla'] },
+    pais:    { t: 'Colombia bioceánica', cam: { center: [-75.6, 7.4], zoom: 4.7, pitch: 0, bearing: 0 }, zm: 3.9, capas: ['puntos-colecta'], mk: ['colecta', 'ref', 'lab', 'isla'] },
     lab:     { t: 'El laboratorio · Bogotá', cam: { center: [-74.07, 4.63], zoom: 7.6, pitch: 30, bearing: -12 }, zm: 6.6, capas: ['dep-hl', 'dep-hl-borde'], mk: ['lab'] },
     ruta:    { t: 'El recorrido · 578 km', cam: { center: [-75.1, 7.0], zoom: 5.8, pitch: 25, bearing: -8 }, zm: 4.9, capas: ['ruta', 'ruta-halo', 'dep-hl', 'dep-hl-borde'], mk: ['lab', 'isla'], ruta: true },
     isla:    { t: 'Isla Fuerte · Bolívar', cam: { center: [-76.176, 9.383], zoom: 13.4, pitch: 0, bearing: 0 }, zm: 12.4, capas: ['arrecife', 'area', 'area-relleno'], mk: ['isla'] },
