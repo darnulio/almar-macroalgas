@@ -469,4 +469,4 @@ i, em { font-style: italic; }
 .foto.doble .adelante { grid-column: 4 / 13; grid-row: 1; align-self: end; margin-bottom: -3.5rem; aspect-ratio: 1200/864; border: 6px solid var(--papel); box-shadow: 0 18px 40px rgba(7, 28, 38, .25); position: relative; }
 .foto.doble figcaption { grid-column: 1 / -1; grid-row: 2; margin-top: 4.2rem; }
 .medio .foto figcaption, .medio .foto-ancha figcaption { color: var(--sobre-2); }
-.especie-foto.circulo.ilustrada .especie-ilu svg { height: 86%; }
+.especie-foto.circulo.ilustrada .especie-ilu svg { height: 104%; margin-bottom: -4%; }

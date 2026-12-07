@@ -39,33 +39,47 @@ window.Algas = (function () {
       ramas(r, x2, y2, ang + abre, largo * (0.68 + r() * 0.18), Math.max(1, ancho * 0.72), prof - 1, tipo, color, out);
     }
   }
-  // Ulva: frondas anchas con borde rizado que se tuercen, no hojas lisas
+  // Ulva: frondas anchas en abanico, con lóbulos grandes y dos tonos (cara clara arriba, oscura abajo)
   function suave(pts) {
     let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
     for (let i = 1; i < pts.length - 1; i++) d += ` Q${f(pts[i][0])} ${f(pts[i][1])} ${f((pts[i][0] + pts[i + 1][0]) / 2)} ${f((pts[i][1] + pts[i + 1][1]) / 2)}`;
     const u = pts[pts.length - 1]; return d + ` L${f(u[0])} ${f(u[1])}`;
   }
-  function lamina(r, x, y, alto, color, out, inclina) {
-    const a = alto, n = 46, wmax = a * (0.24 + r() * 0.1), fase = r() * 6.28, giro = r() * 6.28;
-    const frec = 6 + r() * 4, curva = (r() - 0.5) * 0.5, L = [], R = [], M = [];
+  const paso = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+  function lamina(r, x, y, alto, out, ang, curva) {
+    const n = 70, wmax = alto * (0.085 + r() * 0.03), lob = 3.4 + r() * 1.2, f1 = r() * 6.28, f2 = r() * 6.28;
+    const claro = ang < 0 || (ang === 0 && r() < 0.5) ? 1 : -1; // lado iluminado: el de arriba de la curva
+    const L = [], R = [], M = [];
+    let px = x, py = y;
     for (let i = 0; i <= n; i++) {
-      const t = i / n;
-      const cx = x + inclina * a * t * t + curva * a * Math.sin(t * Math.PI) * 0.35, cy = y - a * t * (1 - Math.abs(inclina) * 0.25 * t);
-      const perfil = Math.pow(Math.sin(Math.PI * Math.min(0.98, 0.1 + t * 0.9)), 0.7) * (t < 0.1 ? 0.25 + t * 7.5 : 1);
-      const w = wmax * perfil, tw = 0.45 + 0.55 * Math.abs(Math.cos(t * Math.PI * 1.4 + giro));
-      const rizoL = w * (0.2 * Math.sin(t * frec * 6.28 + fase) + 0.1 * Math.sin(t * frec * 13.1 + fase * 2));
-      const rizoR = w * (0.2 * Math.sin(t * frec * 6.28 + fase + 2.1) + 0.1 * Math.sin(t * frec * 11.7 + fase));
-      L.push([cx - w * tw + rizoL, cy]); R.push([cx + w * tw + rizoR, cy]); M.push([cx + w * tw * 0.15, cy, w * tw]);
+      const t = i / n, th = ang + curva * Math.pow(t, 2.2) + 0.3 * t * Math.sin(t * 5.5 + f2);
+      if (i) { px += Math.sin(th) * alto / n; py -= Math.cos(th) * alto / n; }
+      const nx = Math.cos(th), ny = Math.sin(th);
+      let w = wmax * (0.08 + 0.92 * paso(0.02, 0.5, t));
+      if (t > 0.78) w *= Math.sqrt(Math.max(0, 1 - Math.pow((t - 0.78) / 0.22, 2)));
+      const amp = 0.5 * paso(0.15, 0.45, t) * (1 - 0.6 * paso(0.8, 1, t));
+      const wl = w * (1 + amp * Math.sin(t * lob * 6.28 + f1)), wr = w * (1 + amp * Math.sin(t * lob * 6.28 + f2));
+      const wm = w * 0.18 * Math.sin(t * lob * 3.6 + f1);
+      L.push([px - nx * wl, py - ny * wl]); R.push([px + nx * wr, py + ny * wr]); M.push([px + nx * wm, py + ny * wm, nx, ny, w]);
     }
-    const contorno = suave(L.concat(R.reverse())) + 'Z';
-    out.push(`<path d="${contorno}" fill="${color}" stroke="#4E7418" stroke-width=".9" stroke-opacity=".55" stroke-linejoin="round"/>`);
-    // pliegue claro donde la fronda se tuerce
-    const P = M.filter((_, i) => i > 4 && i < n - 3).map((p, i) => [p[0] + p[2] * 0.12 * Math.sin(i * 0.35 + giro), p[1]]);
-    out.push(`<path d="${suave(P)}" stroke="#E4EE9A" stroke-width="${f(Math.max(1, wmax * 0.22))}" stroke-linecap="round" fill="none" opacity=".35"/>`);
+    const lado = claro < 0 ? L : R, otro = claro < 0 ? R : L;
+    out.push(`<path d="${suave(L.concat(R.slice().reverse()))}Z" fill="#799C02"/>`);
+    out.push(`<path d="${suave(lado.concat(M.map(p => [p[0], p[1]]).reverse()))}Z" fill="#B5C81F"/>`);
+    // franja clara junto al borde iluminado y tono medio en la cara oscura
+    const brillo = lado.map((p, i) => [p[0] + (M[i][0] - p[0]) * 0.35, p[1] + (M[i][1] - p[1]) * 0.35]).slice(Math.round(n * 0.15), Math.round(n * 0.92));
+    out.push(`<path d="${suave(brillo)}" stroke="#CAD527" stroke-width="${f(wmax * 0.32)}" stroke-linecap="round" fill="none" opacity=".75"/>`);
+    const medio = otro.map((p, i) => [p[0] + (M[i][0] - p[0]) * 0.45, p[1] + (M[i][1] - p[1]) * 0.45]).slice(Math.round(n * 0.2), Math.round(n * 0.85));
+    out.push(`<path d="${suave(medio)}" stroke="#9FB70C" stroke-width="${f(wmax * 0.28)}" stroke-linecap="round" fill="none" opacity=".55"/>`);
   }
   function ejemplar(r, tipo, x, y, escala) {
     const out = [], c = COL[tipo][Math.floor(r() * 3)];
-    if (tipo === 'ulva') { const k = 3 + Math.floor(r() * 2); for (let i = 0; i < k; i++) lamina(r, x + (i - (k - 1) / 2) * 3 * escala, y, (55 + r() * 50) * escala, COL.ulva[i % 3], out, (i - (k - 1) / 2) * 0.32 + (r() - 0.5) * 0.15); out.push(`<ellipse cx="${f(x)}" cy="${f(y + 1)}" rx="${f(4 * escala)}" ry="${f(1.8 * escala)}" fill="#5A4A3A"/>`); }
+    if (tipo === 'ulva') {
+      const k = 4 + Math.floor(r() * 2), alto = (64 + r() * 22) * escala;
+      for (let i = 0; i < k; i++) {
+        const u = k === 1 ? 0 : i / (k - 1) * 2 - 1, ang = u * 0.7 + (r() - 0.5) * 0.14;
+        lamina(r, x, y, alto * (1 - Math.abs(u) * 0.12) * (0.82 + r() * 0.3), out, ang, (Math.sign(u) || (r() - 0.5)) * (0.45 + Math.abs(u) * 0.55) * (0.8 + r() * 0.4));
+      }
+    }
     else {
       const tallos = tipo === 'sargazo' ? 1 : 2 + Math.floor(r() * 2);
       for (let i = 0; i < tallos; i++) {
