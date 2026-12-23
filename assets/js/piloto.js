@@ -2,7 +2,7 @@
 (async function () {
   const el = document.getElementById('mapa-piloto');
   if (el && window.MapaALMAR) {
-    const v = await MapaALMAR.crear(el, { interactivo: true, centro: [-76.168, 9.378], zoom: 14.2, pitch: 55, bearing: -25 });
+    const v = await MapaALMAR.crear(el, { interactivo: true, centro: [-76.179, 9.3866], zoom: 14.2, pitch: 55, bearing: -25 });
     if (v && v.capas) {
       const m = v.mapa;
       v.capas(['arrecife', 'area', 'area-relleno', 'poligonos', 'poligonos-3d', 'lineas', 'anclajes'], ['puntos-colecta', 'dep-hl', 'dep-hl-borde', 'ruta', 'ruta-halo', 'arrecife', 'area', 'area-relleno', 'poligonos', 'poligonos-3d', 'lineas', 'anclajes']);
@@ -14,8 +14,8 @@
       });
       const b2 = document.getElementById('v-2d'), b3 = document.getElementById('v-3d'), bi = document.getElementById('v-isla');
       const vista = (pitch, bearing, extra) => m.easeTo(Object.assign({ pitch, bearing, duration: 1400 }, extra || {}));
-      b2 && b2.addEventListener('click', () => { vista(0, 0, { center: [-76.1612, 9.3718], zoom: 15.6 }); b2.setAttribute('aria-pressed', 'true'); b3.setAttribute('aria-pressed', 'false'); });
-      b3 && b3.addEventListener('click', () => { vista(62, -28, { center: [-76.1612, 9.3718], zoom: 15.9 }); b3.setAttribute('aria-pressed', 'true'); b2.setAttribute('aria-pressed', 'false'); });
+      b2 && b2.addEventListener('click', () => { vista(0, 0, { center: [-76.1719, 9.3803], zoom: 15.6 }); b2.setAttribute('aria-pressed', 'true'); b3.setAttribute('aria-pressed', 'false'); });
+      b3 && b3.addEventListener('click', () => { vista(62, -28, { center: [-76.1719, 9.3803], zoom: 15.9 }); b3.setAttribute('aria-pressed', 'true'); b2.setAttribute('aria-pressed', 'false'); });
       bi && bi.addEventListener('click', () => vista(40, -20, { center: [-76.172, 9.38], zoom: 13.6 }));
 
       // Ficha de un polígono al tocarlo

@@ -14,7 +14,7 @@
     lab:     { t: 'El laboratorio · Bogotá', cam: { center: [-74.07, 4.63], zoom: 7.6, pitch: 30, bearing: -12 }, zm: 6.6, capas: ['dep-hl', 'dep-hl-borde'], mk: ['lab'] },
     ruta:    { t: 'El recorrido · 578 km', cam: { center: [-75.1, 7.0], zoom: 5.8, pitch: 25, bearing: -8 }, zm: 4.9, capas: ['ruta', 'ruta-halo', 'dep-hl', 'dep-hl-borde'], mk: ['lab', 'isla'], ruta: true },
     isla:    { t: 'Isla Fuerte · Bolívar', cam: { center: [-76.176, 9.383], zoom: 13.4, pitch: 0, bearing: 0 }, zm: 12.4, capas: ['arrecife', 'area', 'area-relleno'], mk: ['isla'] },
-    piloto:  { t: 'El piloto · vista panorámica', cam: { center: [-76.1612, 9.3718], zoom: 15.9, pitch: 62, bearing: -28 }, zm: 15.1, capas: ['arrecife', 'area', 'area-relleno', 'poligonos', 'poligonos-3d', 'lineas', 'anclajes'], mk: [] }
+    piloto:  { t: 'El piloto · vista panorámica', cam: { center: [-76.1719, 9.3803], zoom: 15.9, pitch: 62, bearing: -28 }, zm: 15.1, capas: ['arrecife', 'area', 'area-relleno', 'poligonos', 'poligonos-3d', 'lineas', 'anclajes'], mk: [] }
   };
   const etiqueta = document.getElementById('etiqueta-recorrido');
   const puntos = [...document.querySelectorAll('.progreso span')];

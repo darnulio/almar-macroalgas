@@ -11,7 +11,7 @@ window.MapaALMAR = (function () {
   };
   let cache = null;
   function datos() {
-    if (!cache) cache = Promise.all(ARCHIVOS.map(n => fetch('data/' + n + '.geojson').then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => [n, j]))).then(Object.fromEntries);
+    if (!cache) cache = Promise.all(ARCHIVOS.map(n => fetch('data/' + n + '.geojson?v=3').then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => [n, j]))).then(Object.fromEntries);
     return cache;
   }
 
