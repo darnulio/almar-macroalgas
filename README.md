@@ -45,7 +45,7 @@ Para verlo en local: `python3 -m http.server` y abrir `http://localhost:8000`.
 ## Créditos
 
 - Imágenes de portada y campus: documento «Visión ALMAR-PUJ» de Vanessa Urrea-Victoria.
-- Propuesta «Santuario Abisal»: diseño, planos y renders de Santiago Salinas Cortés. Daniel Rozo Veloza la integró al sitio y armó el modelo 3D. Las imágenes de `assets/img/santuario/` (salvo `modelo-3d.jpg`) se hicieron con IA generativa.
+- Propuesta «Santuario Abisal»: diseño, planos y renders de Santiago Salinas Cortés; creación de la página, Daniel Rozo Veloza. Las imágenes de `assets/img/santuario/` (salvo `modelo-3d.jpg`) se hicieron con IA generativa.
 - Base cartográfica: Natural Earth (dominio público).
 - Imagen satelital: Sentinel-2 cloudless 2021 por EOX IT Services GmbH (datos modificados de Copernicus Sentinel), licencia CC BY-NC-SA 4.0, uso no comercial.
 - Fuentes tipográficas: Bricolage Grotesque, Newsreader e IBM Plex Mono (SIL Open Font License).
