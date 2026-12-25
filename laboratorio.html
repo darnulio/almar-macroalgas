@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
-<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -131,6 +131,60 @@
 </div>
 </section>
 
+<section class="seccion medio" id="santuario" aria-labelledby="titulo-santuario">
+<div class="envoltura">
+<div class="cabeza revela">
+<p class="eyebrow">Propuesta de diseño · Fase 1</p>
+<h2 id="titulo-santuario">Santuario Abisal</h2>
+<p class="bajada">Así podría quedar el laboratorio. La mitad del fondo se pinta de negro mate para que la luz de un cultivo no llegue a otro. Cada estantería tiene un nivel de luz blanca, uno de azul, uno de UV y un cuarto oscuro abajo. La mitad de la entrada sigue clara, para trabajar.</p>
+<p class="nota">Diseño de Santiago Salinas Cortés y Daniel Rozo Veloza, Maestría en Planeación Urbana y Regional.</p>
+</div>
+
+<div class="lab3d" id="lab3d">
+<div class="visor3d" role="group" aria-label="Modelo 3D del laboratorio propuesto">
+<img class="visor3d-previa" src="assets/img/santuario/modelo-3d.jpg" alt="Modelo 3D del laboratorio visto desde arriba: al frente, ocho estanterías con luces blanca, azul y violeta en una zona de piso negro; al fondo, la zona de apoyo con piso mostaza" width="1600" height="900" loading="lazy">
+<button type="button" class="boton boton-principal visor3d-abrir" hidden>Abrir el modelo 3D</button>
+<p class="visor3d-aviso" role="status" hidden></p>
+<div class="visor3d-marcas" hidden>
+<button type="button" class="marca3d" data-punto="cortina" aria-label="Cortina ahumada">1</button>
+<button type="button" class="marca3d" data-punto="oscuro" aria-label="Nivel 1 · Cuarto oscuro">2</button>
+<button type="button" class="marca3d" data-punto="pecera" aria-label="Nivel 2 · Pecera, luz UV o actínica">3</button>
+<button type="button" class="marca3d" data-punto="azul" aria-label="Nivel 3 · Luz azul">4</button>
+<button type="button" class="marca3d" data-punto="blanca" aria-label="Nivel 4 · Luz blanca">5</button>
+<button type="button" class="marca3d" data-punto="redes" aria-label="Redes por el techo">6</button>
+<button type="button" class="marca3d" data-punto="apoyo" aria-label="Zona de apoyo">7</button>
+</div>
+<div class="visor3d-zoom" hidden><button type="button" data-zoom="0.8" aria-label="Acercar">+</button><button type="button" data-zoom="1.25" aria-label="Alejar">−</button></div>
+<div class="visor3d-ficha" aria-live="polite" hidden><button type="button" aria-label="Cerrar">×</button><b></b><p></p></div>
+</div>
+<div class="controles3d" hidden>
+<div class="grupo3d" role="group" aria-label="Estado"><span>Estado</span><button type="button" data-modo="hoy" aria-pressed="false">Hoy</button><button type="button" data-modo="propuesta" aria-pressed="true">Propuesta</button></div>
+<div class="grupo3d" role="group" aria-label="Vista"><span>Vista</span><button type="button" data-vista="general">General</button><button type="button" data-vista="cultivo">Cultivo</button><button type="button" data-vista="estanteria">Estantería</button><button type="button" data-vista="apoyo">Apoyo</button><button type="button" data-vista="planta">Planta</button></div>
+<div class="grupo3d" role="group" aria-label="Luces"><span>Luces</span><button type="button" data-capa="blanca" aria-pressed="true" style="--c:#FFF6DC">Blanca</button><button type="button" data-capa="azul" aria-pressed="true" style="--c:#2DA5FF">Azul</button><button type="button" data-capa="uv" aria-pressed="true" style="--c:#A546FF">UV</button><button type="button" data-capa="trabajo" aria-pressed="true" style="--c:#F4F4E8">Techo</button></div>
+<div class="grupo3d" role="group" aria-label="Redes"><span>Redes</span><button type="button" data-capa="electrica" aria-pressed="true" style="--c:#F07D14">Eléctrica</button><button type="button" data-capa="oxigeno" aria-pressed="true" style="--c:#00B97D">Oxígeno</button><button type="button" data-capa="agua" aria-pressed="false" style="--c:#1F78F0">Agua</button></div>
+</div>
+<p class="nota ayuda3d" hidden>Arrastra para girar. Para acercar usa los botones, Ctrl con la rueda o dos dedos. Apaga la luz del techo para ver solo los cultivos.</p>
+</div>
+
+<ol class="puntos3d revela">
+<li id="punto-cortina"><button type="button" data-ir="cortina"><b>1</b>Cortina ahumada</button><p>Tiras de PVC oscuro de 2,40 m de alto. Separan las dos zonas y frenan la luz blanca que viene de la cocineta.</p></li>
+<li id="punto-oscuro"><button type="button" data-ir="oscuro"><b>2</b>Nivel 1 · Cuarto oscuro</button><p>Módulo cerrado con puertas acordeón negras y costados de acero, para cultivos que pasan largo tiempo sin luz.</p></li>
+<li id="punto-pecera"><button type="button" data-ir="pecera"><b>3</b>Nivel 2 · Pecera, luz UV o actínica</button><p>Tanque de vidrio para macroalgas largas, apoyado en una lámina continua de acero inoxidable.</p></li>
+<li id="punto-azul"><button type="button" data-ir="azul"><b>4</b>Nivel 3 · Luz azul</button><p>Matraces medianos con germoplasma y fitoplancton. La propuesta plantea un espectro de 450 a 480 nm.</p></li>
+<li id="punto-blanca"><button type="button" data-ir="blanca"><b>5</b>Nivel 4 · Luz blanca</button><p>Matraces Erlenmeyer de 4 a 5 litros con germoplasma. Cada uno recibe su línea de aire desde arriba.</p></li>
+<li id="punto-redes"><button type="button" data-ir="redes"><b>6</b>Redes por el techo</button><p>La electricidad va a 2,82 m y el oxígeno a 2,64 m, para bajar a cada fila sin romper muros. El agua hasta los cultivos queda como alternativa.</p></li>
+<li id="punto-apoyo"><button type="button" data-ir="apoyo"><b>7</b>Zona de apoyo</button><p>Conserva los muros blancos, el piso mostaza, el lavamanos, el escritorio y los tres armarios que ya existen.</p></li>
+</ol>
+
+<div class="laminas3d" data-escalonar>
+<figure class="foto lamina-ancha"><img src="assets/img/santuario/render-interior.jpg" alt="Imagen del interior propuesto: a la izquierda armarios claros y piso mostaza, en el centro la cortina ahumada, a la derecha dos estanterías con matraces y peceras iluminadas" width="1600" height="900" loading="lazy"><figcaption>Vista interior de la propuesta.</figcaption></figure>
+<figure class="foto"><img src="assets/img/santuario/estanteria-propuesta.jpg" alt="Estantería propuesta de frente y de lado: 240 cm de alto, 125,5 cm de ancho y 49,5 cm de fondo, con cuatro niveles" width="1200" height="1272" loading="lazy"><figcaption>Estantería de cuatro niveles sobre la estructura actual: 240 × 125,5 × 49,5 cm.</figcaption></figure>
+<figure class="foto"><img src="assets/img/santuario/corte-propuesta.jpg" alt="Corte longitudinal de la propuesta con cotas: zona de apoyo de 2,27 m, zona de cultivo de 3,03 m y altura libre de 3,00 m" width="1344" height="756" loading="lazy"><figcaption>Corte longitudinal: 2,27 m de apoyo y 3,03 m de cultivo, con 3,00 m de altura libre.</figcaption></figure>
+</div>
+<p class="nota revela">Fuente: presentación «Santuario Abisal» (12 láminas) y modelo de Revit del equipo. Las tres imágenes se hicieron con IA generativa y son ilustrativas. El modelo 3D usa las medidas del script de Revit; los muebles de apoyo, la puerta y las luminarias están ubicados de forma aproximada, y el número de matraces y algas es esquemático. Es una propuesta: faltan validar cargas, luz y redes.</p>
+</div>
+</section>
+
 <section class="seccion oscuro" aria-labelledby="titulo-especies">
 <div class="envoltura">
 <div class="cabeza revela">
@@ -195,5 +249,6 @@
 <script src="assets/vendor/lenis/lenis.min.js"></script>
 <script src="assets/js/ilustraciones.js?v=3"></script>
 <script src="assets/js/comun.js?v=2"></script>
+<script type="module" src="assets/js/visor-laboratorio.js?v=1"></script>
 </body>
 </html>
